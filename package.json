@@ -1,0 +1,35 @@
+{
+  "name": "parceltwice",
+  "version": "0.1.0",
+  "description": "An interactive PostgreSQL lab for lost events and duplicate shipments",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/experiment.test.ts",
+    "test:race": "node --test tests/race.test.ts",
+    "test:ui": "playwright test",
+    "check": "npm test && npm run build && npm run test:ui",
+    "format": "prettier --write src tests scripts *.ts index.html docs/*.md",
+    "replay": "node scripts/replay.ts"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "lucide": "^1.97.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "pg": "^8.23.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "private": true
+}
