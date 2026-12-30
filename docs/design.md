@@ -21,5 +21,5 @@ Keep controls above the scene. On phones, stack selectors and show station names
 
 - Traverse every control by keyboard. The guide should close on Escape and restore focus.
 - At 375 px fit the page without horizontal scrolling. Allow code and wide tables their own scrolling region.
-- Check all four failure choices and three strategies at normal and reduced motion. Make sure the retry count and box count can differ.
+- Check four failure points and the clean baseline across all three strategies at normal and reduced motion. Make sure the retry count and box count can differ.
 - Test a cold visit to a shared intermediate frame. Inspect row values before and after acknowledgement.

@@ -214,7 +214,7 @@ export async function experiment(
       );
     } else
       await record(
-        "shop",
+        "relay",
         "Delivery confirmed",
         "The warehouse confirmed the single attempt.",
       );

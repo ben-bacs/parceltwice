@@ -472,6 +472,7 @@ th {
   font-weight: 500;
   color: var(--muted);
 }
+#grid [data-status="Unconfirmed"],
 #grid [data-status="Duplicate"],
 #grid [data-status="Missing"] {
   color: #b73c20;

@@ -115,7 +115,7 @@ function seek(i: number) {
   slider.setAttribute("aria-valuetext", f.title);
   slider.style.setProperty(
     "--at",
-    (100 * i) / (current.frames.length - 1) + "%",
+    (100 * i) / Math.max(1, current.frames.length - 1) + "%",
   );
   el("counter").textContent = "Step " + (i + 1) + " / " + current.frames.length;
   (el("prev") as HTMLButtonElement).disabled = i === 0;
@@ -207,6 +207,7 @@ function pause() {
   player();
 }
 function play() {
+  if (current.frames.length < 2) return;
   if (index === current.frames.length - 1) seek(0);
   timer = window.setInterval(() => {
     seek(index + 1);
@@ -243,6 +244,7 @@ for (const id of ["trace", "db", "sql"])
 el("share").onclick = async () => {
   pause();
   const url = new URL(location.href);
+  url.hash = "";
   url.search = new URLSearchParams({
     strategy: current.strategy,
     fault: current.fault,
@@ -293,7 +295,10 @@ function grid() {
             .map((s) => {
               const r = runs.find((r) => r.strategy === s && r.fault === k)!;
               const f = r.frames.at(-1)!;
-              const status = outcome(f);
+              const status =
+                r.strategy === "direct" && r.fault === "ack"
+                  ? "Unconfirmed"
+                  : outcome(f);
               return `<td><button data-id="${runs.indexOf(r)}" data-status="${status}">${status}<small>${count(f.rows.shipments.length, "shipment")}</small></button></td>`;
             })
             .join("") +

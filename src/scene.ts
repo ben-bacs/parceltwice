@@ -63,7 +63,6 @@ export function scene(
        )
      : `<path d="M-52 57h94v61h-94z" fill="#fff"/><path d="M-52 57l47 34 47-34M-52 118l35-34m59 34L7 84" fill="#b6d1ff"/>`
  }
- ${failed ? `<g transform="translate(46 48)"><path d="M0 -22 24 20h-48Z" fill="#ff976c"/><path d="M0 -6V6m0 7v.1" stroke-width="4"/></g>` : ""}
  </g>
  <g transform="translate(744 0)">
  <path d="M0 77 69 39 139 77v93H0Z" fill="#fff"/>
@@ -78,6 +77,7 @@ export function scene(
  ${guard ? `<circle cx="144" cy="72" r="20" fill="#47dbaf"/><path d="m134 72 7 7 13-15" stroke-width="4"/>` : ""}
  </g>
  ${count > 0 ? parcel(807, 145) : ""}${count > 1 ? parcel(875, 145) : ""}
+ ${failed ? `<g data-fault="${active}" transform="translate(${active === "shop" ? 228 : active === "warehouse" ? 768 : 546} 48)"><path d="M0 -22 24 20h-48Z" fill="#ff976c"/><path d="M0 -6V6m0 7v.1" stroke-width="4"/></g>` : ""}
  ${[323, 669].map((x, i) => `<g transform="translate(${x} 111)" stroke="${active === (i ? "warehouse" : "relay") ? "#2852d9" : "#7896ce"}" stroke-width="4"><path d="m-14-6 7 6-7 6m13-12 7 6-7 6m13-12 7 6-7 6"/></g>`).join("")}
  </svg>`;
 }
